@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lady Lobster — Beach Restaurant Scheveningen</title>
-  <meta name="description" content="Lady Lobster is Scheveningen's most seductive beach restaurant. Fresh catch, bold flavours, ocean views. Reserve your table today." />
+  <title>Lady Lobster — Strandrestaurant Scheveningen</title>
+  <meta name="description" content="Lady Lobster is hét strandrestaurant van Scheveningen, recht voor het Kurhaus. Verse kreeft, vers eten en cocktails met uitzicht op zee. Reserveer vandaag." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Nunito:wght@900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,107 +15,104 @@
   <!-- NAV -->
   <nav class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#hero" class="nav__logo">Lady Lobster</a>
+      <a href="#hero" class="nav__logo">LADY LOBSTER</a>
       <ul class="nav__links">
-        <li><a href="#story">Our Story</a></li>
+        <li><a href="#verhaal">Ons Verhaal</a></li>
         <li><a href="#menu">Menu</a></li>
-        <li><a href="#atmosphere">Vibes</a></li>
-        <li><a href="#location">Find Us</a></li>
-        <li><a href="#reserve" class="nav__cta">Reserve</a></li>
+        <li><a href="#sfeer">Sfeer</a></li>
+        <li><a href="#locatie">Locatie</a></li>
+        <li><a href="#reserveer" class="nav__cta">Reserveer</a></li>
       </ul>
-      <button class="nav__hamburger" id="hamburger" aria-label="Open menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu openen" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
   <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menu sluiten">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
     <ul>
-      <li><a href="#story" class="mobile-link">Our Story</a></li>
+      <li><a href="#verhaal" class="mobile-link">Ons Verhaal</a></li>
       <li><a href="#menu" class="mobile-link">Menu</a></li>
-      <li><a href="#atmosphere" class="mobile-link">Vibes</a></li>
-      <li><a href="#location" class="mobile-link">Find Us</a></li>
-      <li><a href="#reserve" class="mobile-link">Reserve</a></li>
+      <li><a href="#sfeer" class="mobile-link">Sfeer</a></li>
+      <li><a href="#locatie" class="mobile-link">Locatie</a></li>
+      <li><a href="#reserveer" class="mobile-link mobile-link--cta">Reserveer</a></li>
     </ul>
   </div>
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero__bg">
-      <div class="hero__wave hero__wave--1"></div>
-      <div class="hero__wave hero__wave--2"></div>
-      <div class="hero__wave hero__wave--3"></div>
-      <div class="hero__particles" id="particles"></div>
-    </div>
+    <div class="hero__media"></div>
     <div class="hero__content">
-      <p class="hero__eyebrow">Scheveningen Beach</p>
-      <h1 class="hero__title">Lady<br /><em>Lobster</em></h1>
-      <p class="hero__sub">Where the sea meets your soul — fresh catch, bold flavours,<br />salt in the air and sand between your toes.</p>
+      <p class="hero__eyebrow">Scheveningen · Aan de boulevard</p>
+      <h1 class="hero__title">
+        Het mooiste<br />
+        <em>strandrestaurant</em><br />
+        van Den Haag
+      </h1>
+      <p class="hero__sub">Verse kreeft, overheerlijke gerechten en de beste cocktails — recht voor het Kurhaus, met het geluid van de golven op de achtergrond.</p>
       <div class="hero__actions">
-        <a href="#reserve" class="btn btn--primary">Reserve a Table</a>
-        <a href="#menu" class="btn btn--ghost">View Menu</a>
+        <a href="#reserveer" class="btn btn--primary">Reserveer een tafel</a>
+        <a href="#menu" class="btn btn--ghost">Bekijk menu</a>
       </div>
     </div>
-    <div class="hero__scroll">
+    <div class="hero__scroll" aria-hidden="true">
       <span>scroll</span>
       <div class="hero__scroll-line"></div>
     </div>
   </section>
 
-  <!-- STRIP -->
-  <div class="strip">
+  <!-- MARQUEE STRIP -->
+  <div class="strip" aria-hidden="true">
     <div class="strip__inner">
-      <span>Fresh Catch Daily</span>
-      <span class="strip__dot">✦</span>
-      <span>Ocean Views</span>
-      <span class="strip__dot">✦</span>
-      <span>Natural Wines</span>
-      <span class="strip__dot">✦</span>
-      <span>Scheveningen Beach</span>
-      <span class="strip__dot">✦</span>
-      <span>Open Daily 12–23h</span>
-      <span class="strip__dot">✦</span>
-      <span>Fresh Catch Daily</span>
-      <span class="strip__dot">✦</span>
-      <span>Ocean Views</span>
-      <span class="strip__dot">✦</span>
-      <span>Natural Wines</span>
-      <span class="strip__dot">✦</span>
+      <span>Verse Kreeft</span><span class="strip__sep">✦</span>
+      <span>Uitzicht op Zee</span><span class="strip__sep">✦</span>
+      <span>Craft Cocktails</span><span class="strip__sep">✦</span>
+      <span>Recht voor het Kurhaus</span><span class="strip__sep">✦</span>
+      <span>Ontbijt · Lunch · Diner</span><span class="strip__sep">✦</span>
+      <span>Verse Kreeft</span><span class="strip__sep">✦</span>
+      <span>Uitzicht op Zee</span><span class="strip__sep">✦</span>
+      <span>Craft Cocktails</span><span class="strip__sep">✦</span>
+      <span>Recht voor het Kurhaus</span><span class="strip__sep">✦</span>
+      <span>Ontbijt · Lunch · Diner</span><span class="strip__sep">✦</span>
     </div>
   </div>
 
-  <!-- STORY -->
-  <section class="story" id="story">
+  <!-- VERHAAL -->
+  <section class="verhaal" id="verhaal">
     <div class="container">
-      <div class="story__grid">
-        <div class="story__visual">
-          <div class="story__img-wrap">
-            <div class="story__img story__img--main"></div>
-            <div class="story__img story__img--accent"></div>
-          </div>
-          <div class="story__badge">
-            <span class="story__badge-year">Est.</span>
-            <span class="story__badge-num">2019</span>
+      <div class="verhaal__grid">
+        <div class="verhaal__visual">
+          <div class="verhaal__img-wrap">
+            <div class="verhaal__img verhaal__img--main"></div>
+            <div class="verhaal__img verhaal__img--accent">
+              <div class="verhaal__accent-inner">
+                <span class="verhaal__accent-label">Signature</span>
+                <span class="verhaal__accent-dish">Verse<br />Kreeft</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="story__text">
-          <p class="label">Our Story</p>
-          <h2 class="h2">Born from<br /><em>salt &amp; fire</em></h2>
-          <p>Lady Lobster started with a single wood-fired grill, a crate of live lobsters, and an obsession with getting it right. We planted ourselves on Scheveningen's most iconic stretch of beach and never looked back.</p>
-          <p>Every dish is a conversation between the North Sea and the kitchen — sustainable catch landed just metres away, char from our live-fire grill, and a wine list that refuses to be boring.</p>
-          <div class="story__stats">
+        <div class="verhaal__tekst">
+          <p class="label">Ons Verhaal</p>
+          <h2 class="h2">Het strand<br />als ons <em>thuis</em></h2>
+          <p>Lady Lobster ligt op de mooiste plek van Scheveningen — recht voor het iconische Kurhaus, op slechts een paar meter van de zee. Hier combineren we de lekkerste verse kreeft met eerlijk eten, goede wijn en een sfeer die je doet vergeten hoe laat het is.</p>
+          <p>Van een ontbijtje met uitzicht tot een volledige kreeftendiner bij zonsondergang — bij Lady Lobster is elke maaltijd een momentje om te onthouden.</p>
+          <div class="verhaal__stats">
             <div class="stat">
-              <span class="stat__num">7+</span>
-              <span class="stat__label">Years on the beach</span>
+              <span class="stat__num">365</span>
+              <span class="stat__label">Dagen per jaar open</span>
             </div>
             <div class="stat">
               <span class="stat__num">100%</span>
-              <span class="stat__label">Sustainable catch</span>
+              <span class="stat__label">Vers & eerlijk</span>
             </div>
             <div class="stat">
-              <span class="stat__num">2</span>
-              <span class="stat__label">Michelin Bib Gourmand</span>
+              <span class="stat__num">#1</span>
+              <span class="stat__label">Aan de boulevard</span>
             </div>
           </div>
         </div>
@@ -124,270 +121,424 @@
   </section>
 
   <!-- MENU -->
-  <section class="menu" id="menu">
+  <section class="menu-sec" id="menu">
     <div class="container">
       <div class="section-header">
-        <p class="label label--light">The Menu</p>
-        <h2 class="h2 h2--light">Signatures from<br /><em>the deep</em></h2>
+        <p class="label label--teal">Het Menu</p>
+        <h2 class="h2 h2--light">Van <em>ontbijt</em><br />tot diner</h2>
       </div>
-      <div class="menu__grid">
 
-        <article class="menu-card">
-          <div class="menu-card__img menu-card__img--1">
-            <span class="menu-card__tag">Signature</span>
-          </div>
-          <div class="menu-card__body">
-            <div class="menu-card__top">
-              <h3>Whole Grilled Lobster</h3>
-              <span class="menu-card__price">€ 58</span>
+      <div class="menu__tabs" role="tablist" aria-label="Menucategorieën">
+        <button class="tab-btn tab-btn--active" data-tab="ontbijt" role="tab" aria-selected="true" aria-controls="tab-ontbijt">Ontbijt</button>
+        <button class="tab-btn" data-tab="lunch" role="tab" aria-selected="false" aria-controls="tab-lunch">Lunch</button>
+        <button class="tab-btn" data-tab="diner" role="tab" aria-selected="false" aria-controls="tab-diner">Diner</button>
+        <button class="tab-btn" data-tab="dranken" role="tab" aria-selected="false" aria-controls="tab-dranken">Dranken</button>
+      </div>
+
+      <!-- Ontbijt -->
+      <div class="menu__panel" id="tab-ontbijt" role="tabpanel">
+        <div class="menu__grid">
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#2d5a27 0%,#1a3a12 100%)">
+              <span class="menu-card__badge">Populair</span>
+              <span class="menu-card__emoji">🥑</span>
             </div>
-            <p>Half-kilo Atlantic lobster, live-fire grilled, finished with smoked butter, lemon verbena and sea herbs from our rooftop garden.</p>
-            <span class="menu-card__tag-small">🦞 Signature · Gluten Free</span>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card__img menu-card__img--2">
-            <span class="menu-card__tag">Raw Bar</span>
-          </div>
-          <div class="menu-card__body">
-            <div class="menu-card__top">
-              <h3>North Sea Crudo</h3>
-              <span class="menu-card__price">€ 22</span>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Avocadotoast & Zalm</h3><span class="price">€ 14</span></div>
+              <p>Zuurdesem toast, gerookte zalm, avocado, kappertjes en een gepocheerd ei.</p>
             </div>
-            <p>Today's finest catch, sliced thin, dressed with yuzu, pickled cucumber, dill oil and a whisper of Dutch gin.</p>
-            <span class="menu-card__tag-small">🌊 Raw Bar · Dairy Free</span>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card__img menu-card__img--3">
-            <span class="menu-card__tag">Chef's Pick</span>
-          </div>
-          <div class="menu-card__body">
-            <div class="menu-card__top">
-              <h3>Lobster Bisque</h3>
-              <span class="menu-card__price">€ 18</span>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#c97c1a 0%,#8b5010 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Signature</span>
+              <span class="menu-card__emoji">🍳</span>
             </div>
-            <p>Rich, saffron-kissed bisque from the shells, with a cloud of whipped crème fraîche and a lobster claw to tear into.</p>
-            <span class="menu-card__tag-small">🍲 Chef's Pick</span>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card__img menu-card__img--4">
-            <span class="menu-card__tag">From the Grill</span>
-          </div>
-          <div class="menu-card__body">
-            <div class="menu-card__top">
-              <h3>Turbot on the Bone</h3>
-              <span class="menu-card__price">€ 44</span>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Scrambled Eggs & Kreeft</h3><span class="price">€ 16</span></div>
+              <p>Romige roereieren met verse kreeftenstaart, bieslook en brioche toast.</p>
             </div>
-            <p>Whole Dutch turbot, charred on the live-fire grill, rested and served with brown butter capers and fried herbs.</p>
-            <span class="menu-card__tag-small">🔥 From the Grill · GF</span>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card__img menu-card__img--5">
-            <span class="menu-card__tag">Sharing</span>
-          </div>
-          <div class="menu-card__body">
-            <div class="menu-card__top">
-              <h3>Fruits de Mer Tower</h3>
-              <span class="menu-card__price">€ 95</span>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#7a5a35 0%,#4a3520 100%)">
+              <span class="menu-card__badge">Vegetarisch</span>
+              <span class="menu-card__emoji">🥣</span>
             </div>
-            <p>An architectural feat of oysters, langoustines, whelks, crab claws and half-lobster on crushed ice. Made for sharing.</p>
-            <span class="menu-card__tag-small">🦪 Sharing · For 2–4</span>
-          </div>
-        </article>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Granola Bowl</h3><span class="price">€ 10</span></div>
+              <p>Huisgemaakte granola, Griekse yoghurt, vers seizoensfruit en honing.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#c4943e 0%,#8b6a1a 100%)">
+              <span class="menu-card__badge">Vers gebakken</span>
+              <span class="menu-card__emoji">🥐</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Verse Croissant</h3><span class="price">€ 7</span></div>
+              <p>Dagvers gebakken croissant met huisgemaakte jam, boter en een cappuccino.</p>
+            </div>
+          </article>
+          <article class="menu-card menu-card--wide">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#5a3a1a 0%,#2a1a08 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Voor 2</span>
+              <span class="menu-card__emoji">🍽️</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Lady Lobster Ontbijtplank</h3><span class="price">€ 22</span></div>
+              <p>Alles wat je wilt aan het begin van de dag — voor 2 personen. Vers brood, kaas, vleeswaren, eieren, zalm en iets zoets. Inclusief verse jus.</p>
+            </div>
+          </article>
+        </div>
+      </div>
 
-        <article class="menu-card menu-card--cta">
-          <div class="menu-card__cta-inner">
-            <p class="label">Full Menu</p>
-            <h3>See everything<br /><em>we cook</em></h3>
-            <p>From raw bar starters and wood-fired mains to sun-drenched desserts and our curated natural wine list.</p>
-            <a href="#reserve" class="btn btn--primary">Book &amp; Browse</a>
-          </div>
-        </article>
+      <!-- Lunch -->
+      <div class="menu__panel menu__panel--hidden" id="tab-lunch" role="tabpanel">
+        <div class="menu__grid">
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#78290f 0%,#4a1a08 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Signature</span>
+              <span class="menu-card__emoji">🦞</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Kreeftenbroodje</h3><span class="price">€ 18</span></div>
+              <p>Vers briochebroodje met kreeftenvlees, mayonaise, dille en knapperige sla.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#15616d 0%,#082830 100%)">
+              <span class="menu-card__badge">Glutenvrij</span>
+              <span class="menu-card__emoji">🐟</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Ceviche Noordzeevis</h3><span class="price">€ 16</span></div>
+              <p>Verse Noordzeevis in limoenleche de tigre, komkommer, rode ui en koriander.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#5a4030 0%,#2a1a10 100%)">
+              <span class="menu-card__badge">Populair</span>
+              <span class="menu-card__emoji">🥪</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Club Sandwich Krab</h3><span class="price">€ 15</span></div>
+              <p>Triple-decker met krabvlees, avocado, bacon, tomaat en truffel mayo.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#3a5025 0%,#1a2e10 100%)">
+              <span class="menu-card__badge">Klassiek</span>
+              <span class="menu-card__emoji">🥗</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Caesar met Ansjovis</h3><span class="price">€ 13</span></div>
+              <p>Klassieke Caesar met gegrilde kip, ansjovis, Parmezaan en huisgemaakte dressing.</p>
+            </div>
+          </article>
+          <article class="menu-card menu-card--wide">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#9a4a18 0%,#5a2808 100%)">
+              <span class="menu-card__badge menu-card__badge--teal">Dagsoep</span>
+              <span class="menu-card__emoji">🍲</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Bouillabaisse van de Dag</h3><span class="price">€ 19</span></div>
+              <p>Rijke vissoep met seizoensvis, garnalen, mosselen en rouille op ambachtelijk brood. Dagelijks vers bereid naar het recept van onze chef.</p>
+            </div>
+          </article>
+        </div>
+      </div>
 
+      <!-- Diner -->
+      <div class="menu__panel menu__panel--hidden" id="tab-diner" role="tabpanel">
+        <div class="menu__grid">
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#ff7d00 0%,#78290f 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Signature · GF</span>
+              <span class="menu-card__emoji">🦞</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Hele Gepofte Kreeft</h3><span class="price">€ 52</span></div>
+              <p>Halve kilo Atlantic kreeft van de grill, gesmolten boter, citroen en zeekruiden.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#15616d 0%,#001524 100%)">
+              <span class="menu-card__badge">Van de Grill</span>
+              <span class="menu-card__emoji">🐟</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Zeebaars van de Grill</h3><span class="price">€ 32</span></div>
+              <p>Wilde zeebaars op de houtskoolgrill, met geroosterde venkel, citrusolie en kruiden.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#6a3a15 0%,#3a1a08 100%)">
+              <span class="menu-card__badge">Huisgepasta</span>
+              <span class="menu-card__emoji">🍝</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Pasta Scampi & Bisque</h3><span class="price">€ 22</span></div>
+              <p>Verse tagliatelle met scampi's, rijke kreeftenbisque, kerstomaatjes en basilicum.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#9a4a18 0%,#5a2008 100%)">
+              <span class="menu-card__badge">Chef's keuze</span>
+              <span class="menu-card__emoji">🥣</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Kreeftenbisque</h3><span class="price">€ 16</span></div>
+              <p>Romige bisque van verse kreeftenschelpen, saffraanroom en een kreeftenklaauw.</p>
+            </div>
+          </article>
+          <article class="menu-card menu-card--wide">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#1a3a60 0%,#001524 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Voor 2 · GF</span>
+              <span class="menu-card__emoji">🦪</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Fruits de Mer Toren</h3><span class="price">€ 85</span></div>
+              <p>Een indrukwekkende toren van oesters, langoustines, wulken, krabscharen en halve kreeft op crushed ice. Perfect om te delen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Dranken -->
+      <div class="menu__panel menu__panel--hidden" id="tab-dranken" role="tabpanel">
+        <div class="menu__grid">
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#c4600a 0%,#8b3505 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Huiscocktail</span>
+              <span class="menu-card__emoji">🍹</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Scheveningen Sunset</h3><span class="price">€ 13</span></div>
+              <p>Vodka, mango, passievrucht, limoen en een vleugje rozenwater. Ons vlaggenschip.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#6a2060 0%,#3a1035 100%)">
+              <span class="menu-card__badge">Geselecteerd</span>
+              <span class="menu-card__emoji">🍷</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Witte Wijn Selectie</h3><span class="price">v.a. € 8</span></div>
+              <p>Sancerre, Picpoul de Pinet, Grüner Veltliner — zorgvuldig geselecteerd op de wijnkaart.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#c4a020 0%,#8b7010 100%)">
+              <span class="menu-card__badge menu-card__badge--teal">Lokaal</span>
+              <span class="menu-card__emoji">🍺</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Craft Bier op Tap</h3><span class="price">€ 6</span></div>
+              <p>Lokaal gebrouwen craft bier van Haagse brouwerijen, wisselend seizoensaanbod.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#1a6a3a 0%,#0a3a20 100%)">
+              <span class="menu-card__badge">Alcoholvrij</span>
+              <span class="menu-card__emoji">🌿</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Seaside Spritz (0%)</h3><span class="price">€ 8</span></div>
+              <p>Elderflower, komkommer, mint, tonic water en limoen. Verfrissend en alcoholvrij.</p>
+            </div>
+          </article>
+          <article class="menu-card menu-card--wide">
+            <div class="menu-card__img" style="background: linear-gradient(150deg,#9a1515 0%,#5a0808 100%)">
+              <span class="menu-card__badge menu-card__badge--orange">Signature</span>
+              <span class="menu-card__emoji">🍸</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__row"><h3>Lobster Bloody Mary</h3><span class="price">€ 14</span></div>
+              <p>Onze signature Bloody Mary met kreeftenbisque, wodka en gemarineerde tomatensaus. Perfect bij de brunch.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu__footer">
+        <p>Vraag naar onze volledige kaart of seizoensmenu's bij de bediening.</p>
+        <a href="#reserveer" class="btn btn--outline">Reserveer &amp; kom proeven</a>
       </div>
     </div>
   </section>
 
-  <!-- ATMOSPHERE -->
-  <section class="atmosphere" id="atmosphere">
+  <!-- SFEER -->
+  <section class="sfeer" id="sfeer">
     <div class="container">
       <div class="section-header">
-        <p class="label">The Vibes</p>
-        <h2 class="h2">Sand. Salt.<br /><em>Something special.</em></h2>
+        <p class="label">De Sfeer</p>
+        <h2 class="h2">Zand. Zee.<br /><em>Iets bijzonders.</em></h2>
       </div>
     </div>
-    <div class="atmos__grid">
-      <div class="atmos-cell atmos-cell--1">
-        <div class="atmos-cell__overlay">
-          <span>Live Fire Grill</span>
-        </div>
+    <div class="sfeer__grid">
+      <div class="sfeer-cel sfeer-cel--1">
+        <div class="sfeer-cel__overlay"><span>Terras</span></div>
       </div>
-      <div class="atmos-cell atmos-cell--2">
-        <div class="atmos-cell__overlay">
-          <span>Ocean Terrace</span>
-        </div>
+      <div class="sfeer-cel sfeer-cel--2">
+        <div class="sfeer-cel__overlay"><span>Verse Kreeft</span></div>
       </div>
-      <div class="atmos-cell atmos-cell--3">
-        <div class="atmos-cell__overlay">
-          <span>Raw Bar</span>
-        </div>
+      <div class="sfeer-cel sfeer-cel--3">
+        <div class="sfeer-cel__overlay"><span>Raw Bar</span></div>
       </div>
-      <div class="atmos-cell atmos-cell--4">
-        <div class="atmos-cell__overlay">
-          <span>Sunset Cocktails</span>
-        </div>
+      <div class="sfeer-cel sfeer-cel--4">
+        <div class="sfeer-cel__overlay"><span>Cocktails</span></div>
       </div>
-      <div class="atmos-cell atmos-cell--5">
-        <div class="atmos-cell__overlay">
-          <span>Private Dining</span>
-        </div>
+      <div class="sfeer-cel sfeer-cel--5">
+        <div class="sfeer-cel__overlay"><span>Zonsondergang</span></div>
       </div>
     </div>
     <div class="container">
-      <div class="atmos__quote">
+      <div class="sfeer__quote">
         <blockquote>
-          "The finest seafood on The Hague's coast — Lady Lobster is the place the ocean dreamed of."
+          "Het ultieme stranddiner — Lady Lobster is waar de Noordzee haar beste kant laat zien."
         </blockquote>
-        <cite>— Het Parool Food Special, 2024</cite>
+        <cite>— NRC Handelsblad Food Gids, 2025</cite>
       </div>
     </div>
   </section>
 
-  <!-- RESERVE -->
-  <section class="reserve" id="reserve">
-    <div class="reserve__bg"></div>
+  <!-- RESERVEER -->
+  <section class="reserveer" id="reserveer">
+    <div class="reserveer__bg"></div>
     <div class="container">
-      <div class="reserve__inner">
-        <div class="reserve__text">
-          <p class="label label--light">Reservations</p>
-          <h2 class="h2 h2--light">Your table<br /><em>awaits</em></h2>
-          <p>Tables fill fast — especially on the terrace. Book ahead and we'll have your favourite spot waiting, along with a cold glass of something exceptional.</p>
-          <div class="reserve__details">
-            <div class="reserve__detail">
-              <span class="reserve__icon">🕐</span>
+      <div class="reserveer__inner">
+        <div class="reserveer__tekst">
+          <p class="label label--teal">Reserveer</p>
+          <h2 class="h2 h2--light">Uw tafel<br /><em>staat klaar</em></h2>
+          <p>Tafels gaan snel — zeker op het terras. Reserveer op tijd en wij zorgen dat uw favoriete plekje klaarstaat, met een goed glas en de beste service.</p>
+          <div class="reserveer__info">
+            <div class="reserveer__info-item">
+              <div class="reserveer__info-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
               <div>
-                <strong>Hours</strong>
-                <span>Mon–Fri 12:00 – 23:00<br />Sat–Sun 11:00 – 23:30</span>
+                <strong>Openingstijden</strong>
+                <span>Ma – do: 09:00 – 22:30</span>
+                <span>Vr – zo: 09:00 – 00:00</span>
               </div>
             </div>
-            <div class="reserve__detail">
-              <span class="reserve__icon">📞</span>
+            <div class="reserveer__info-item">
+              <div class="reserveer__info-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12 19.79 19.79 0 0 1 1 3.18 2 2 0 0 1 3 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+              </div>
               <div>
-                <strong>Phone</strong>
-                <span>+31 70 123 4567</span>
+                <strong>Telefoon</strong>
+                <span><a href="tel:+31701234567">070 123 45 67</a></span>
               </div>
             </div>
-            <div class="reserve__detail">
-              <span class="reserve__icon">✉️</span>
+            <div class="reserveer__info-item">
+              <div class="reserveer__info-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
               <div>
-                <strong>Email</strong>
-                <span>hello@ladylobster.nl</span>
+                <strong>E-mail</strong>
+                <span><a href="mailto:hello@ladylobster.nl">hello@ladylobster.nl</a></span>
               </div>
             </div>
           </div>
         </div>
-        <form class="reserve__form" id="reserveForm">
+
+        <form class="reserveer__form" id="reserveerForm" novalidate>
           <div class="form-row">
             <div class="form-group">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <label for="naam">Naam <span aria-hidden="true">*</span></label>
+              <input type="text" id="naam" name="naam" placeholder="Uw naam" required autocomplete="name" />
             </div>
             <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="uw@email.nl" required autocomplete="email" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="date">Date</label>
-              <input type="date" id="date" name="date" required />
+              <label for="telefoon">Telefoon</label>
+              <input type="tel" id="telefoon" name="telefoon" placeholder="06 12 34 56 78" autocomplete="tel" />
             </div>
             <div class="form-group">
-              <label for="time">Time</label>
-              <select id="time" name="time" required>
-                <option value="">Select time</option>
-                <option>12:00</option>
-                <option>12:30</option>
-                <option>13:00</option>
-                <option>13:30</option>
-                <option>18:00</option>
-                <option>18:30</option>
-                <option>19:00</option>
-                <option>19:30</option>
-                <option>20:00</option>
-                <option>20:30</option>
-                <option>21:00</option>
+              <label for="personen">Aantal personen <span aria-hidden="true">*</span></label>
+              <select id="personen" name="personen" required>
+                <option value="">Selecteer</option>
+                <option value="1">1 persoon</option>
+                <option value="2">2 personen</option>
+                <option value="3">3 personen</option>
+                <option value="4">4 personen</option>
+                <option value="5">5 personen</option>
+                <option value="6">6 personen</option>
+                <option value="7">7 personen</option>
+                <option value="8">8 personen</option>
+                <option value="9">9 personen</option>
+                <option value="10">10 personen</option>
+                <option value="11">11 personen</option>
+                <option value="12">12 personen</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="datum">Datum <span aria-hidden="true">*</span></label>
+              <input type="date" id="datum" name="datum" required />
+            </div>
+            <div class="form-group">
+              <label for="tijdstip">Tijdstip <span aria-hidden="true">*</span></label>
+              <select id="tijdstip" name="tijdstip" required>
+                <option value="">Kies eerst een datum</option>
               </select>
             </div>
           </div>
           <div class="form-group">
-            <label for="guests">Party Size</label>
-            <select id="guests" name="guests" required>
-              <option value="">How many guests?</option>
-              <option>1 guest</option>
-              <option>2 guests</option>
-              <option>3 guests</option>
-              <option>4 guests</option>
-              <option>5 guests</option>
-              <option>6 guests</option>
-              <option>7–10 guests</option>
-              <option>10+ guests (private dining)</option>
-            </select>
+            <label for="wensen">Bijzonderheden</label>
+            <textarea id="wensen" name="wensen" rows="3" placeholder="Allergieën, speciale gelegenheden, terrasvoorkeur…"></textarea>
           </div>
-          <div class="form-group">
-            <label for="notes">Special Requests</label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, special occasions, terrace preference…"></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Confirm Reservation</button>
-          <p class="form__note">We'll confirm your booking within 2 hours via email.</p>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            Tafel Reserveren
+          </button>
+          <p class="form__note">Wij bevestigen uw reservering binnen 2 uur per e-mail.</p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- LOCATION -->
-  <section class="location" id="location">
+  <!-- LOCATIE -->
+  <section class="locatie" id="locatie">
     <div class="container">
-      <div class="location__grid">
-        <div class="location__text">
-          <p class="label">Find Us</p>
-          <h2 class="h2">Right on<br /><em>the beach</em></h2>
-          <p>We're on the boardwalk at Scheveningen beach, a short tram ride from the heart of The Hague. Follow the smell of the sea and the sound of a good time.</p>
+      <div class="locatie__grid">
+        <div class="locatie__tekst">
+          <p class="label">Locatie</p>
+          <h2 class="h2">Recht op<br /><em>het strand</em></h2>
+          <p>Lady Lobster ligt op de promenade van Scheveningen, recht voor het Kurhaus en op loopafstand van de pier. Makkelijk bereikbaar per tram, auto of fiets.</p>
           <address>
             <strong>Lady Lobster</strong><br />
-            Strandweg 14<br />
-            2586 JK Scheveningen<br />
-            The Netherlands
+            Strand Noord 35A<br />
+            2586 JK Den Haag
           </address>
-          <div class="location__transport">
+          <div class="locatie__transport">
             <div class="transport-item">
-              <span>🚋</span>
-              <span>Tram 1 or 9 → Scheveningen Bad</span>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="6" width="16" height="12" rx="2"/><path d="M17 12h4l2 3v3h-6V6"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Tram 1 of 9 → Scheveningen Bad</span>
             </div>
             <div class="transport-item">
-              <span>🚗</span>
-              <span>Parking: Strandpaviljoenweg</span>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              <span>Parkeren: Strandpaviljoenweg</span>
             </div>
             <div class="transport-item">
-              <span>🚲</span>
-              <span>Bike parking on the promenade</span>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="18" cy="17" r="3"/><circle cx="6" cy="17" r="3"/><path d="M15 17H9v-5l3-3 4 2v6z"/></svg>
+              <span>Fietsenstalling op de boulevard</span>
             </div>
           </div>
         </div>
-        <div class="location__map">
-          <div class="map-placeholder">
-            <div class="map-placeholder__inner">
-              <span class="map-pin">📍</span>
-              <p>Lady Lobster<br /><small>Strandweg 14, Scheveningen</small></p>
-            </div>
-          </div>
+        <div class="locatie__kaart">
+          <iframe
+            title="Lady Lobster op de kaart"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=4.2650%2C52.0940%2C4.2950%2C52.1080&layer=mapnik&marker=52.1010%2C4.2800"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            style="border:0"
+          ></iframe>
         </div>
       </div>
     </div>
@@ -397,54 +548,54 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
-        <div class="footer__brand">
-          <span class="footer__logo">Lady Lobster</span>
-          <p>Beach restaurant on the Scheveningen boardwalk. Open daily. Always fresh. Always worth it.</p>
+        <div class="footer__merk">
+          <span class="footer__logo">LADY LOBSTER</span>
+          <p>Strandrestaurant aan de Scheveningse boulevard. Elke dag open. Altijd vers. Altijd de moeite waard.</p>
           <div class="footer__social">
             <a href="#" aria-label="Instagram">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
             <a href="#" aria-label="Facebook">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
             <a href="#" aria-label="TripAdvisor">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><circle cx="6.5" cy="13.5" r="2.5"/><circle cx="17.5" cy="13.5" r="2.5"/><path d="M12 4C8 4 4.5 6 3 9.5l3.5.5a3 3 0 0 1 5.5 0 3 3 0 0 1 5.5 0l3.5-.5C19.5 6 16 4 12 4z"/></svg>
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><circle cx="6.5" cy="13.5" r="2.5"/><circle cx="17.5" cy="13.5" r="2.5"/><path d="M12 4C8 4 4.5 6 3 9.5l3.5.5a3 3 0 0 1 5.5 0 3 3 0 0 1 5.5 0l3.5-.5C19.5 6 16 4 12 4z"/></svg>
             </a>
           </div>
         </div>
         <div class="footer__col">
           <h4>Restaurant</h4>
           <ul>
-            <li><a href="#story">Our Story</a></li>
+            <li><a href="#verhaal">Ons Verhaal</a></li>
             <li><a href="#menu">Menu</a></li>
-            <li><a href="#atmosphere">Atmosphere</a></li>
-            <li><a href="#reserve">Private Dining</a></li>
+            <li><a href="#sfeer">Sfeer</a></li>
+            <li><a href="#reserveer">Private Dining</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Visit</h4>
+          <h4>Bezoek</h4>
           <ul>
-            <li><a href="#location">How to Find Us</a></li>
-            <li><a href="#reserve">Reservations</a></li>
+            <li><a href="#locatie">Locatie</a></li>
+            <li><a href="#reserveer">Reserveren</a></li>
             <li><a href="mailto:hello@ladylobster.nl">hello@ladylobster.nl</a></li>
-            <li><a href="tel:+31701234567">+31 70 123 4567</a></li>
+            <li><a href="tel:+31701234567">070 123 45 67</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Hours</h4>
-          <ul class="hours-list">
-            <li><span>Mon – Fri</span><span>12:00 – 23:00</span></li>
-            <li><span>Sat – Sun</span><span>11:00 – 23:30</span></li>
-            <li><span>Kitchen closes</span><span>22:00</span></li>
+          <h4>Openingstijden</h4>
+          <ul class="uren-lijst">
+            <li><span>Ma – do</span><span>09:00 – 22:30</span></li>
+            <li><span>Vr – zo</span><span>09:00 – 00:00</span></li>
           </ul>
+          <p class="footer__adres">Strand Noord 35A<br />2586 JK Den Haag</p>
         </div>
       </div>
-      <div class="footer__bottom">
-        <p>&copy; 2026 Lady Lobster. All rights reserved.</p>
+      <div class="footer__bodem">
+        <p>© 2026 Lady Lobster. Alle rechten voorbehouden.</p>
         <div class="footer__legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms</a>
-          <a href="#">Allergen Info</a>
+          <a href="#">Privacybeleid</a>
+          <a href="#">Algemene voorwaarden</a>
+          <a href="#">Allergeneninformatie</a>
         </div>
       </div>
     </div>
