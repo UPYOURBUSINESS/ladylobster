@@ -1,147 +1,175 @@
-/* Lady Lobster — JS */
+/* Lady Lobster — script.js */
 
-// ── Nav: scroll state ─────────────────────────
+// ── Nav: scroll state ──────────────────────────────────────
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
-// ── Hamburger / mobile menu ───────────────────
-const hamburger   = document.getElementById('hamburger');
-const mobileMenu  = document.getElementById('mobileMenu');
-const mobileLinks = document.querySelectorAll('.mobile-link');
+// ── Mobile menu ────────────────────────────────────────────
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose  = document.getElementById('menuClose');
 
-hamburger.addEventListener('click', () => {
-  const open = mobileMenu.classList.toggle('open');
-  hamburger.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
+function openMenu() {
+  mobileMenu.classList.add('open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', openMenu);
+menuClose.addEventListener('click', closeMenu);
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', closeMenu);
 });
 
-mobileLinks.forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', false);
-    document.body.style.overflow = '';
+// ── Menu tabs ──────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const target = this.dataset.tab;
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('tab-btn--active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.menu__panel').forEach(p => {
+      p.classList.add('menu__panel--hidden');
+    });
+
+    this.classList.add('tab-btn--active');
+    this.setAttribute('aria-selected', 'true');
+    const panel = document.getElementById('tab-' + target);
+    if (panel) panel.classList.remove('menu__panel--hidden');
   });
 });
 
-// ── Hero particles ────────────────────────────
-(function spawnParticles() {
-  const container = document.getElementById('particles');
-  if (!container) return;
+// ── Date input: populate time slots per day ────────────────
+const datumInput   = document.getElementById('datum');
+const tijdstipSel  = document.getElementById('tijdstip');
 
-  const COUNT = 28;
-  for (let i = 0; i < COUNT; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const x      = Math.random() * 100;
-    const delay  = Math.random() * 12;
-    const dur    = 8 + Math.random() * 10;
-    const drift  = (Math.random() - 0.5) * 60;
-    const size   = 1 + Math.random() * 2.5;
-
-    Object.assign(p.style, {
-      left:              `${x}%`,
-      bottom:            `${Math.random() * 20}%`,
-      width:             `${size}px`,
-      height:            `${size}px`,
-      animationDelay:    `${delay}s`,
-      animationDuration: `${dur}s`,
-      '--drift':         `${drift}px`,
-    });
-    container.appendChild(p);
-  }
-})();
-
-// ── Scroll-reveal ─────────────────────────────
-(function initReveal() {
-  const targets = [
-    '.story__grid > *',
-    '.menu-card',
-    '.atmos__quote',
-    '.reserve__inner > *',
-    '.location__grid > *',
-    '.stat',
-  ];
-
-  const els = document.querySelectorAll(targets.join(', '));
-  els.forEach(el => el.classList.add('reveal'));
-
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        // Stagger siblings
-        const siblings = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
-        const idx      = siblings.indexOf(e.target);
-        setTimeout(() => e.target.classList.add('visible'), idx * 80);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  els.forEach(el => obs.observe(el));
-})();
-
-// ── Reservation form ──────────────────────────
-document.getElementById('reserveForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const btn = this.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending…';
-  btn.disabled    = true;
-
-  // Simulate network request
-  setTimeout(() => {
-    this.innerHTML = `
-      <div class="form-success">
-        <div class="form-success__icon">🦞</div>
-        <h3>We've got you!</h3>
-        <p>Your reservation request has been received.<br />
-           We'll confirm your table within 2 hours via email.<br />
-           See you on the beach.</p>
-      </div>
-    `;
-  }, 1200);
-});
-
-// ── Set min date on date input ────────────────
-const dateInput = document.getElementById('date');
-if (dateInput) {
+// Set minimum date to today
+(function setMinDate() {
+  if (!datumInput) return;
   const today = new Date().toISOString().split('T')[0];
-  dateInput.setAttribute('min', today);
+  datumInput.setAttribute('min', today);
+})();
+
+function getLastHour(dayOfWeek) {
+  // 0 = Sun, 5 = Fri, 6 = Sat
+  return (dayOfWeek === 0 || dayOfWeek >= 5) ? 23 : 22;
 }
 
-// ── Smooth active nav links ───────────────────
-(function activeNav() {
+function populateTimeSlots(dateStr) {
+  tijdstipSel.innerHTML = '<option value="">Kies een tijdstip</option>';
+  if (!dateStr) return;
+
+  const date      = new Date(dateStr + 'T12:00:00');
+  const lastHour  = getLastHour(date.getDay());
+
+  for (let h = 9; h <= lastHour; h++) {
+    const label = h.toString().padStart(2, '0') + ':00';
+    const opt   = document.createElement('option');
+    opt.value       = label;
+    opt.textContent = label;
+    tijdstipSel.appendChild(opt);
+  }
+}
+
+if (datumInput) {
+  datumInput.addEventListener('change', e => populateTimeSlots(e.target.value));
+}
+
+// ── Reservation form ───────────────────────────────────────
+const reserveerForm = document.getElementById('reserveerForm');
+if (reserveerForm) {
+  reserveerForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const btn = this.querySelector('#submitBtn');
+    btn.textContent = 'Moment…';
+    btn.disabled    = true;
+
+    setTimeout(() => {
+      this.innerHTML = `
+        <div class="form-success">
+          <span class="form-success__icon">🦞</span>
+          <h3>We hebben u!</h3>
+          <p>Uw reserveringsaanvraag is ontvangen.<br />
+             Wij bevestigen uw tafel binnen 2 uur per e-mail.<br />
+             Tot dan — we zien u op het strand.</p>
+        </div>
+      `;
+    }, 1100);
+  });
+}
+
+// ── Scroll reveal ──────────────────────────────────────────
+(function initReveal() {
+  const selectors = [
+    '.verhaal__grid > *',
+    '.menu-card',
+    '.sfeer__quote',
+    '.reserveer__inner > *',
+    '.locatie__grid > *',
+    '.stat',
+    '.footer__grid > *',
+  ];
+
+  const els = document.querySelectorAll(selectors.join(', '));
+  els.forEach(el => el.classList.add('reveal'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const siblings = [...entry.target.parentElement.children]
+        .filter(c => c.classList.contains('reveal'));
+      const idx = siblings.indexOf(entry.target);
+      setTimeout(() => entry.target.classList.add('visible'), idx * 75);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+
+  els.forEach(el => observer.observe(el));
+})();
+
+// ── Active nav link tracking ───────────────────────────────
+(function initActiveNav() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav__links a[href^="#"]');
 
-  const obs = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
         navLinks.forEach(link => {
-          const active = link.getAttribute('href') === `#${id}`;
-          link.style.color = active ? 'var(--white)' : '';
+          const isActive = link.getAttribute('href') === `#${id}`;
+          link.style.color = isActive ? 'var(--cream)' : '';
         });
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.45 });
 
-  sections.forEach(s => obs.observe(s));
+  sections.forEach(s => observer.observe(s));
 })();
 
-// ── Atmosphere grid: parallax tilt on hover ───
-document.querySelectorAll('.atmos-cell').forEach(cell => {
-  cell.addEventListener('mousemove', e => {
-    const rect = cell.getBoundingClientRect();
+// ── Atmosphere cells: 3D tilt on hover ────────────────────
+document.querySelectorAll('.sfeer-cel').forEach(cel => {
+  cel.addEventListener('mousemove', e => {
+    const rect = cel.getBoundingClientRect();
     const x    = (e.clientX - rect.left) / rect.width  - 0.5;
     const y    = (e.clientY - rect.top)  / rect.height - 0.5;
-    cell.style.transform = `scale(1.02) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-    cell.style.zIndex    = '2';
+    cel.style.transform = `scale(1.02) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    cel.style.zIndex    = '2';
   });
-  cell.addEventListener('mouseleave', () => {
-    cell.style.transform = '';
-    cell.style.zIndex    = '';
+  cel.addEventListener('mouseleave', () => {
+    cel.style.transform = '';
+    cel.style.zIndex    = '';
   });
 });
