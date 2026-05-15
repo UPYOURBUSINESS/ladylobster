@@ -1,4 +1,4 @@
-/* Lady Lobster — script.js */
+/* Lady Lobster — script.js (Enhanced Luxury Edition) */
 
 // ── Nav: scroll state ──────────────────────────────────────
 const nav = document.getElementById('nav');
@@ -51,8 +51,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // ── Date input: populate time slots per day ────────────────
-const datumInput   = document.getElementById('datum');
-const tijdstipSel  = document.getElementById('tijdstip');
+const datumInput  = document.getElementById('datum');
+const tijdstipSel = document.getElementById('tijdstip');
 
 // Set minimum date to today
 (function setMinDate() {
@@ -70,8 +70,8 @@ function populateTimeSlots(dateStr) {
   tijdstipSel.innerHTML = '<option value="">Kies een tijdstip</option>';
   if (!dateStr) return;
 
-  const date      = new Date(dateStr + 'T12:00:00');
-  const lastHour  = getLastHour(date.getDay());
+  const date     = new Date(dateStr + 'T12:00:00');
+  const lastHour = getLastHour(date.getDay());
 
   for (let h = 9; h <= lastHour; h++) {
     const label = h.toString().padStart(2, '0') + ':00';
@@ -110,6 +110,23 @@ if (reserveerForm) {
   });
 }
 
+// ── Newsletter form ────────────────────────────────────────
+const newsletterForm = document.getElementById('newsletterForm');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Moment…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      this.innerHTML = `
+        <p class="newsletter-success">Bedankt! U ontvangt binnenkort updates van ons. 🦞</p>
+      `;
+    }, 900);
+  });
+}
+
 // ── Scroll reveal ──────────────────────────────────────────
 (function initReveal() {
   const selectors = [
@@ -120,6 +137,12 @@ if (reserveerForm) {
     '.locatie__grid > *',
     '.stat',
     '.footer__grid > *',
+    '.chef__inner > *',
+    '.pd-card',
+    '.pd__cta',
+    '.review-card',
+    '.press-bar__logos',
+    '.newsletter__inner > *',
   ];
 
   const els = document.querySelectorAll(selectors.join(', '));
@@ -171,5 +194,34 @@ document.querySelectorAll('.sfeer-cel').forEach(cel => {
   cel.addEventListener('mouseleave', () => {
     cel.style.transform = '';
     cel.style.zIndex    = '';
+  });
+});
+
+// ── Private dining cards: subtle parallax glow on hover ───
+document.querySelectorAll('.pd-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width)  * 100;
+    const y = ((e.clientY - rect.top)  / rect.height) * 100;
+    card.style.setProperty('--glow-x', `${x}%`);
+    card.style.setProperty('--glow-y', `${y}%`);
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.removeProperty('--glow-x');
+    card.style.removeProperty('--glow-y');
+  });
+});
+
+// ── Smooth anchor scroll offset for fixed nav ─────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const targetId = this.getAttribute('href').slice(1);
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    e.preventDefault();
+    const navHeight = nav ? nav.offsetHeight : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+    window.scrollTo({ top, behavior: 'smooth' });
   });
 });

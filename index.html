@@ -18,7 +18,9 @@
       <a href="#hero" class="nav__logo">LADY LOBSTER</a>
       <ul class="nav__links">
         <li><a href="#verhaal">Ons Verhaal</a></li>
+        <li><a href="#chef">Chef</a></li>
         <li><a href="#menu">Menu</a></li>
+        <li><a href="#private-dining">Private Dining</a></li>
         <li><a href="#sfeer">Sfeer</a></li>
         <li><a href="#locatie">Locatie</a></li>
         <li><a href="#reserveer" class="nav__cta">Reserveer</a></li>
@@ -36,7 +38,9 @@
     </button>
     <ul>
       <li><a href="#verhaal" class="mobile-link">Ons Verhaal</a></li>
+      <li><a href="#chef" class="mobile-link">Chef</a></li>
       <li><a href="#menu" class="mobile-link">Menu</a></li>
+      <li><a href="#private-dining" class="mobile-link">Private Dining</a></li>
       <li><a href="#sfeer" class="mobile-link">Sfeer</a></li>
       <li><a href="#locatie" class="mobile-link">Locatie</a></li>
       <li><a href="#reserveer" class="mobile-link mobile-link--cta">Reserveer</a></li>
@@ -65,6 +69,13 @@
     </div>
   </section>
 
+  <!-- WAVE: hero → strip -->
+  <div class="wave-divider wave-divider--hero-to-strip" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#FF7D00" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
   <!-- MARQUEE STRIP -->
   <div class="strip" aria-hidden="true">
     <div class="strip__inner">
@@ -79,6 +90,46 @@
       <span>Recht voor het Kurhaus</span><span class="strip__sep">✦</span>
       <span>Ontbijt · Lunch · Diner</span><span class="strip__sep">✦</span>
     </div>
+  </div>
+
+  <!-- PRESS & AWARDS BAR -->
+  <div class="press-bar">
+    <div class="container">
+      <p class="press-bar__label">Zoals gezien in &amp; bekroond door</p>
+      <div class="press-bar__logos">
+        <div class="press-item">
+          <span class="press-item__name">NRC Handelsblad</span>
+          <span class="press-item__stars">★★★★★</span>
+        </div>
+        <div class="press-divider" aria-hidden="true"></div>
+        <div class="press-item">
+          <span class="press-item__name">Het Parool</span>
+          <span class="press-item__stars">★★★★★</span>
+        </div>
+        <div class="press-divider" aria-hidden="true"></div>
+        <div class="press-item press-item--badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L8.5 8.5 1 9.5l5.5 5-1.5 7.5L12 18l7 4-1.5-7.5 5.5-5-7.5-1L12 2z" fill="#FF7D00" stroke="#FF7D00" stroke-width="1" stroke-linejoin="round"/></svg>
+          <span class="press-item__name">Michelin Guide</span>
+        </div>
+        <div class="press-divider" aria-hidden="true"></div>
+        <div class="press-item">
+          <span class="press-item__name">Entrée Magazine</span>
+          <span class="press-item__stars">★★★★★</span>
+        </div>
+        <div class="press-divider" aria-hidden="true"></div>
+        <div class="press-item">
+          <span class="press-item__name">Foodie NL</span>
+          <span class="press-item__stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAVE: strip → verhaal -->
+  <div class="wave-divider wave-divider--strip-to-verhaal" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#FFECD1" d="M0,20 C360,80 720,0 1080,40 C1260,60 1380,20 1440,20 L1440,80 L0,80 Z"/>
+    </svg>
   </div>
 
   <!-- VERHAAL -->
@@ -108,7 +159,7 @@
             </div>
             <div class="stat">
               <span class="stat__num">100%</span>
-              <span class="stat__label">Vers & eerlijk</span>
+              <span class="stat__label">Vers &amp; eerlijk</span>
             </div>
             <div class="stat">
               <span class="stat__num">#1</span>
@@ -119,6 +170,61 @@
       </div>
     </div>
   </section>
+
+  <!-- WAVE: verhaal → chef -->
+  <div class="wave-divider wave-divider--verhaal-to-chef" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#001524" d="M0,60 C180,20 360,80 540,40 C720,0 900,70 1080,45 C1260,20 1380,60 1440,50 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
+  <!-- CHEF SECTION -->
+  <section class="chef" id="chef">
+    <div class="chef__bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="chef__inner">
+        <div class="chef__quote-col">
+          <p class="label label--cream">De Chef</p>
+          <blockquote class="chef__quote">
+            "Elke dag begint op de markt. Wat de zee geeft, bepaalt wat wij serveren."
+          </blockquote>
+          <cite class="chef__cite">— Chef Marco van der Berg</cite>
+          <div class="chef__portrait" aria-label="Chef Marco van der Berg"></div>
+        </div>
+        <div class="chef__bio-col">
+          <h2 class="h2 h2--light">Chef Marco<br /><em>van der Berg</em></h2>
+          <p class="chef__bio-text">Marco van der Berg groeide op in Den Haag, op een steenworp afstand van de haven van Scheveningen. Al als kind was hij gefascineerd door de vissers die 's ochtends vroeg hun vangst aan land brachten. Die passie voor het pure product van de zee heeft hem nooit meer losgelaten.</p>
+          <p class="chef__bio-text">Na zijn opleiding aan een gerenommeerde culinaire academie werkte Marco bij de befaamde keuken van De Kas in Amsterdam, waar hij zijn techniek verfijnde en leerde wat het betekent om te koken met absolute eerlijkheid — product centraal, seizoen leidend.</p>
+          <p class="chef__bio-text">Nu keert hij terug naar zijn roots. Met Lady Lobster brengt hij Michelin-niveau denken naar het Scheveningse strand, zonder de nuchterheid en warmte van een echt stranddiner te verliezen.</p>
+          <div class="chef__credentials">
+            <div class="chef__cred-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L8.5 8.5 1 9.5l5.5 5-1.5 7.5L12 18l7 4-1.5-7.5 5.5-5-7.5-1L12 2z"/></svg>
+              <span>Michelin-opgeleid</span>
+            </div>
+            <div class="chef__cred-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>De Kas Amsterdam</span>
+            </div>
+            <div class="chef__cred-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <span>12 jaar internationale ervaring</span>
+            </div>
+            <div class="chef__cred-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>Terugkeer naar Scheveningen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE: chef → menu -->
+  <div class="wave-divider wave-divider--chef-to-menu" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#001524" d="M0,30 C300,80 600,10 900,50 C1080,70 1260,20 1440,40 L1440,0 L0,0 Z"/>
+    </svg>
+  </div>
 
   <!-- MENU -->
   <section class="menu-sec" id="menu">
@@ -144,7 +250,7 @@
               <span class="menu-card__emoji">🥑</span>
             </div>
             <div class="menu-card__body">
-              <div class="menu-card__row"><h3>Avocadotoast & Zalm</h3><span class="price">€ 14</span></div>
+              <div class="menu-card__row"><h3>Avocadotoast &amp; Zalm</h3><span class="price">€ 14</span></div>
               <p>Zuurdesem toast, gerookte zalm, avocado, kappertjes en een gepocheerd ei.</p>
             </div>
           </article>
@@ -154,7 +260,7 @@
               <span class="menu-card__emoji">🍳</span>
             </div>
             <div class="menu-card__body">
-              <div class="menu-card__row"><h3>Scrambled Eggs & Kreeft</h3><span class="price">€ 16</span></div>
+              <div class="menu-card__row"><h3>Scrambled Eggs &amp; Kreeft</h3><span class="price">€ 16</span></div>
               <p>Romige roereieren met verse kreeftenstaart, bieslook en brioche toast.</p>
             </div>
           </article>
@@ -276,7 +382,7 @@
               <span class="menu-card__emoji">🍝</span>
             </div>
             <div class="menu-card__body">
-              <div class="menu-card__row"><h3>Pasta Scampi & Bisque</h3><span class="price">€ 22</span></div>
+              <div class="menu-card__row"><h3>Pasta Scampi &amp; Bisque</h3><span class="price">€ 22</span></div>
               <p>Verse tagliatelle met scampi's, rijke kreeftenbisque, kerstomaatjes en basilicum.</p>
             </div>
           </article>
@@ -365,6 +471,122 @@
       </div>
     </div>
   </section>
+
+  <!-- WAVE: menu → private dining -->
+  <div class="wave-divider wave-divider--menu-to-pd" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#00253d" d="M0,50 C200,10 400,80 720,30 C900,10 1200,70 1440,45 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
+  <!-- PRIVATE DINING -->
+  <section class="private-dining" id="private-dining">
+    <div class="container">
+      <div class="section-header">
+        <p class="label label--orange-glow">Exclusief</p>
+        <h2 class="h2 h2--light">Private Dining<br />&amp; <em>Evenementen</em></h2>
+        <p class="section-header__sub">Voor wie meer wil dan een diner. Lady Lobster biedt volledige ontzorging voor uw zakelijke bijeenkomst, verjaardag of exclusieve borrel — op de mooiste plek van Den Haag.</p>
+      </div>
+      <div class="pd__grid">
+        <div class="pd-card">
+          <div class="pd-card__icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div class="pd-card__capacity">Tot 20 pers.</div>
+          <h3 class="pd-card__title">Zakelijk Diner</h3>
+          <p class="pd-card__desc">Een culinaire ervaring voor uw team of relaties. Volledig verzorgd met een speciaal menu, wijnpairing en onze eigen sommelier. Indruk maken nooit zo makkelijk.</p>
+          <a href="#reserveer" class="pd-card__link">Informatie aanvragen</a>
+        </div>
+        <div class="pd-card pd-card--featured">
+          <div class="pd-card__icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="pd-card__capacity">Tot 12 pers.</div>
+          <h3 class="pd-card__title">Verjaardagstafel</h3>
+          <p class="pd-card__desc">Vier uw verjaardag in stijl aan onze exclusieve tafel met uitzicht op zee. Inclusief champagne ontvangst, speciaal dessert en een avond die u nooit vergeet.</p>
+          <a href="#reserveer" class="pd-card__link">Informatie aanvragen</a>
+        </div>
+        <div class="pd-card">
+          <div class="pd-card__icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="pd-card__capacity">Tot 40 pers.</div>
+          <h3 class="pd-card__title">Exclusieve Borrel</h3>
+          <p class="pd-card__desc">Onze stijlvolle buitenruimte en lounge zijn ideaal voor een borrel met karakter. Culinaire hapjes, craft cocktails en de Noordzee als decor. Onvergetelijk.</p>
+          <a href="#reserveer" class="pd-card__link">Informatie aanvragen</a>
+        </div>
+      </div>
+      <div class="pd__cta">
+        <a href="#reserveer" class="btn btn--primary">Informeer naar mogelijkheden</a>
+        <p class="pd__cta-note">Of bel ons direct: <a href="tel:+31701234567">070 123 45 67</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE: private dining → reviews -->
+  <div class="wave-divider wave-divider--pd-to-reviews" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#fff7ee" d="M0,20 C360,80 720,0 1080,45 C1260,65 1380,25 1440,30 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
+  <!-- REVIEWS / TESTIMONIALS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Ervaringen</p>
+        <h2 class="h2">Wat onze gasten<br /><em>zeggen</em></h2>
+      </div>
+      <div class="reviews__grid">
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="review-card__text">
+            "Een avond om nooit te vergeten. De kreeft was ongelofelijk vers, de service attent maar nooit opdringerig, en het uitzicht op zee bij zonsondergang — puur magisch. Dit is geen restaurant, dit is een belevenis."
+          </blockquote>
+          <footer class="review-card__footer">
+            <div class="review-card__avatar" aria-hidden="true">SvdH</div>
+            <div>
+              <strong class="review-card__name">Sophie van den Hoeven</strong>
+              <span class="review-card__detail">Den Haag · Diner voor twee</span>
+            </div>
+          </footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="review-card__text">
+            "Wij hadden onze verjaardag geboekt voor 8 personen en het team heeft alles perfect geregeld. Champagne bij aankomst, een speciale tafel op het terras en een dessert dat de hele tafel stil deed vallen. Absoluut top."
+          </blockquote>
+          <footer class="review-card__footer">
+            <div class="review-card__avatar" aria-hidden="true">RB</div>
+            <div>
+              <strong class="review-card__name">Rutger Beekman</strong>
+              <span class="review-card__detail">Amsterdam · Verjaardagsdiner</span>
+            </div>
+          </footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="review-card__text">
+            "Van het ontbijt met zalm en eieren tot de kreeftenbisque bij het diner — Lady Lobster is consequent op hoog niveau. Chef Marco weet wat hij doet. Wij komen hier elke keer dat we in Den Haag zijn."
+          </blockquote>
+          <footer class="review-card__footer">
+            <div class="review-card__avatar" aria-hidden="true">LM</div>
+            <div>
+              <strong class="review-card__name">Lieke Manders</strong>
+              <span class="review-card__detail">Rotterdam · Vaste gast</span>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE: reviews → sfeer -->
+  <div class="wave-divider wave-divider--reviews-to-sfeer" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#FFECD1" d="M0,55 C240,10 480,80 720,35 C900,5 1200,65 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
 
   <!-- SFEER -->
   <section class="sfeer" id="sfeer">
@@ -544,6 +766,26 @@
     </div>
   </section>
 
+  <!-- NEWSLETTER BAND -->
+  <div class="newsletter-band">
+    <div class="container">
+      <div class="newsletter__inner">
+        <div class="newsletter__tekst">
+          <p class="newsletter__title">Blijf op de hoogte</p>
+          <p class="newsletter__sub">Van onze seizoensmenu's, speciale avonden en exclusieve events.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm" novalidate>
+          <div class="newsletter__field">
+            <label for="nl-email" class="sr-only">E-mailadres</label>
+            <input type="email" id="nl-email" name="nl-email" placeholder="uw@email.nl" autocomplete="email" required />
+            <button type="submit" class="btn btn--primary">Aanmelden</button>
+          </div>
+          <p class="newsletter__privacy">Geen spam. Uitschrijven kan altijd. <a href="#">Privacybeleid</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
@@ -567,9 +809,10 @@
           <h4>Restaurant</h4>
           <ul>
             <li><a href="#verhaal">Ons Verhaal</a></li>
+            <li><a href="#chef">De Chef</a></li>
             <li><a href="#menu">Menu</a></li>
+            <li><a href="#private-dining">Private Dining</a></li>
             <li><a href="#sfeer">Sfeer</a></li>
-            <li><a href="#reserveer">Private Dining</a></li>
           </ul>
         </div>
         <div class="footer__col">
