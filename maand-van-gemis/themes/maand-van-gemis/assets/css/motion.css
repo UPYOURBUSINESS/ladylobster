@@ -1,0 +1,123 @@
+/*
+ * Maand van Gemis — motion.css
+ * ALLE bewegingsregels op één plek. Zie MOTION.md voor per-effect-uitleg
+ * en hoe je elk effect uitzet.
+ *
+ * Uitgangspunt: zet je de animaties uit, dan mag niemand iets missen.
+ * - Reveals werken alleen nadat motion.js `js-motion` op <html> zet.
+ * - Zonder JS of bij prefers-reduced-motion staat alles direct in eindtoestand.
+ * - Alleen transform en opacity worden geanimeerd (plus kleur bij hover).
+ */
+
+/* ============================================================
+   1. Het basis-reveal-effect (overal hetzelfde)
+   ============================================================ */
+.js-motion [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, var(--reveal-shift), 0);
+	transition: opacity var(--dur-reveal) var(--ease-soft),
+	            transform var(--dur-reveal) var(--ease-soft);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+.js-motion [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Stagger binnen één visuele groep — max 4 stappen, dan weer 0. */
+.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+1) { --reveal-delay: 0ms; }
+.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+2) { --reveal-delay: 70ms; }
+.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+3) { --reveal-delay: 140ms; }
+.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+4) { --reveal-delay: 210ms; }
+/* Op mobiel de stagger halveren (items staan onder elkaar). */
+@media (max-width: 47.99em) {
+	.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+2) { --reveal-delay: 35ms; }
+	.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+3) { --reveal-delay: 70ms; }
+	.js-motion [data-reveal-group] > [data-reveal]:nth-child(4n+4) { --reveal-delay: 105ms; }
+}
+/* Datumchips: eigen stagger van 50ms. */
+.js-motion [data-reveal-chips] > [data-reveal]:nth-child(n) { --reveal-delay: 50ms; }
+
+/* Toetsenbordfocus onthult een nog-verborgen element direct. */
+.js-motion [data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
+
+/* Citaat: alleen fade, geen verschuiving, langzamer. */
+.js-motion [data-reveal="fade"] { transform: none; transition: opacity 800ms var(--ease-soft); }
+
+/* ============================================================
+   2. Hero — binnenkomst + langzame zoom + scroll-vervaging
+   ============================================================ */
+.js-motion .mvg-hero__col > * { opacity: 0; transform: translate3d(0, var(--reveal-shift), 0); animation: mvg-hero-in var(--dur-reveal) var(--ease-soft) forwards; }
+.js-motion .mvg-hero__col > *:nth-child(1) { animation-delay: 0ms; }
+.js-motion .mvg-hero__col > *:nth-child(2) { animation-delay: 80ms; }
+.js-motion .mvg-hero__col > *:nth-child(3) { animation-delay: 160ms; }
+.js-motion .mvg-hero__col > *:nth-child(4) { animation-delay: 240ms; }
+@keyframes mvg-hero-in { to { opacity: 1; transform: none; } }
+
+/* Hero-beeld: één keer heel langzaam uitzoomen, daarna stil. */
+.js-motion .mvg-hero__media img { animation: mvg-hero-zoom 1200ms var(--ease-soft) both; }
+@keyframes mvg-hero-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+/* Hero-tekst vervaagt licht bij scrollen — alleen scroll-driven, vanaf 768px. */
+@supports (animation-timeline: view()) {
+	@media (min-width: 48em) {
+		.mvg-hero__col {
+			animation: mvg-hero-fade linear both;
+			animation-timeline: view();
+			animation-range: exit 0% exit 60%;
+		}
+	}
+}
+@keyframes mvg-hero-fade { to { opacity: .35; transform: translateY(-20px); } }
+
+/* ============================================================
+   3. Signatuurlijn met lichtpunt
+   ============================================================ */
+.js-motion .mvg-signature.is-visible .mvg-signature__line {
+	animation: mvg-line-grow 700ms var(--ease-soft) forwards;
+}
+.js-motion .mvg-signature.is-visible .mvg-signature__dot {
+	animation: mvg-dot-in var(--dur-base) var(--ease-soft) 600ms forwards;
+}
+@keyframes mvg-line-grow { to { transform: scaleX(1); } }
+@keyframes mvg-dot-in { to { opacity: 1; } }
+/* Zonder JS staat de lijn gewoon voluit. */
+:where(html:not(.js-motion)) .mvg-signature__line { transform: scaleX(1); }
+:where(html:not(.js-motion)) .mvg-signature__dot { opacity: 1; }
+
+/* ============================================================
+   4. Formulierfouten — rustig verschijnen (fade + 4px omlaag)
+   ============================================================ */
+.js-motion .mvg-error[data-just-shown] { animation: mvg-error-in var(--dur-base) var(--ease-soft); }
+@keyframes mvg-error-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   5. Menu-overlay — fade + 8px omhoog per item
+   ============================================================ */
+.js-motion .mvg-menu:not([hidden]) li { opacity: 0; transform: translateY(8px); animation: mvg-menu-item var(--dur-base) var(--ease-soft) forwards; }
+.js-motion .mvg-menu:not([hidden]) li:nth-child(1) { animation-delay: 0ms; }
+.js-motion .mvg-menu:not([hidden]) li:nth-child(2) { animation-delay: 40ms; }
+.js-motion .mvg-menu:not([hidden]) li:nth-child(3) { animation-delay: 80ms; }
+.js-motion .mvg-menu:not([hidden]) li:nth-child(4) { animation-delay: 120ms; }
+.js-motion .mvg-menu:not([hidden]) li:nth-child(5) { animation-delay: 160ms; }
+@keyframes mvg-menu-item { to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   6. Bedankpagina — vinkje tekent zich uit (enige "gebeurtenis")
+   ============================================================ */
+.js-motion .mvg-checkmark circle { stroke-dasharray: 166; stroke-dashoffset: 166; animation: mvg-draw 500ms var(--ease-soft) forwards; }
+.js-motion .mvg-checkmark path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: mvg-draw 500ms var(--ease-soft) 300ms forwards; }
+@keyframes mvg-draw { to { stroke-dashoffset: 0; } }
+
+/* ============================================================
+   7. Reduced motion — verplicht. Alles direct in eindtoestand.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+		scroll-behavior: auto !important;
+	}
+	[data-reveal] { opacity: 1 !important; transform: none !important; }
+	.mvg-signature__line { transform: scaleX(1) !important; }
+	.mvg-signature__dot { opacity: 1 !important; }
+	.mvg-checkmark circle, .mvg-checkmark path { stroke-dashoffset: 0 !important; }
+}

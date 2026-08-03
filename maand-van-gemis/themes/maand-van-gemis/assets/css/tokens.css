@@ -1,0 +1,63 @@
+/*
+ * Maand van Gemis — designtokens
+ * Enige toegestane bron voor kleur, typografie en ruimte.
+ * Waarden identiek aan Bijlage A van de stijlrichtlijnen v1.0.
+ * theme.json genereert dezelfde tokens als --wp--preset--* / --wp--custom--*;
+ * dit blok is de leesbare kopie + de tokens die theme.json niet kan uitdrukken
+ * (semantische aliassen, easing-soft, reveal, scroll-driven variabelen).
+ */
+:root {
+	/* ---------- Kleur ---------- */
+	--ink-900:#0F2A34;  --ink-700:#1B4653;
+	--primary-600:#24606F; --primary-400:#4F8C99;
+	--primary-200:#B9D2D7; --primary-100:#DCE8EA;
+	--accent-700:#8F4413; --accent-600:#A85417;
+	--accent-300:#E9A961; --accent-200:#F0DCC8;
+	--sand-300:#E3D6C3;   --sand-100:#F6F1E8;
+	--white:#FFFFFF;      --muted:#4A5C63;  --line:#D9D2C6;
+	--success:#2E6B4F;    --error:#A32D28;  --warning:#7A5600;
+
+	/* ---------- Semantisch ---------- */
+	--bg-page:var(--sand-100); --bg-surface:var(--white); --bg-inverse:var(--ink-900);
+	--text-default:var(--ink-900); --text-muted:var(--muted); --text-inverse:var(--white);
+	--link:var(--primary-600); --cta:var(--accent-600); --cta-hover:var(--accent-700);
+	--focus-ring:var(--accent-600);
+
+	/* ---------- Typografie ---------- */
+	--font-heading:"Fraunces", Georgia, "Times New Roman", serif;
+	--font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--fs-display:clamp(2.25rem, 1.30rem + 4.20vw, 4.00rem);
+	--fs-h1:clamp(2.00rem, 1.45rem + 2.40vw, 3.25rem);
+	--fs-h2:clamp(1.625rem,1.30rem + 1.45vw, 2.50rem);
+	--fs-h3:clamp(1.375rem,1.20rem + 0.78vw, 1.875rem);
+	--fs-h4:clamp(1.125rem,1.05rem + 0.35vw, 1.375rem);
+	--fs-h5:1.0625rem; --fs-h6:0.875rem;
+	--fs-lead:clamp(1.125rem,1.05rem + 0.45vw, 1.375rem);
+	--fs-body:clamp(1rem, 0.965rem + 0.16vw, 1.125rem);
+	--fs-small:0.9375rem; --fs-meta:0.875rem; --fs-button:1rem;
+	--lh-tight:1.10; --lh-heading:1.20; --lh-body:1.65; --lh-ui:1.40;
+	--ls-heading:-0.01em; --ls-label:0.10em;
+	--measure-text:68ch; --measure-lead:46ch; --measure-heading:32ch;
+
+	/* ---------- Ruimte ---------- */
+	--space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+	--space-5:1.25rem; --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem;
+	--space-12:3rem; --space-16:4rem; --space-20:5rem; --space-24:6rem;
+	--space-32:8rem; --space-40:10rem;
+	--section-py:clamp(3rem, 2.1rem + 4vw, 7rem);
+	--section-px:clamp(1.25rem, 0.9rem + 1.6vw, 3rem);
+	--section-py-compact:clamp(2rem, 1.4rem + 2.6vw, 4.5rem);
+	--section-py-spacious:clamp(3.5rem, 2.2rem + 5.6vw, 9rem);
+	--section-py-hero:clamp(4rem, 2.3rem + 7.5vw, 10rem);
+	--container-text:45rem; --container-default:75rem; --container-wide:90rem;
+
+	/* ---------- Vorm en beweging ---------- */
+	--radius-sm:4px; --radius-md:8px; --radius-lg:16px; --radius-full:999px;
+	--shadow-card:0 1px 2px rgba(15,42,52,.06), 0 4px 12px rgba(15,42,52,.08);
+	--tap-min:44px;
+	--dur-fast:150ms; --dur-base:250ms; --dur-slow:350ms; --dur-reveal:600ms;
+	--ease:cubic-bezier(.2,0,0,1);
+	--ease-soft:cubic-bezier(.33,1,.68,1);
+	--reveal-shift:12px; --reveal-stagger:70ms;
+	--z-sticky:10; --z-header:20; --z-dropdown:30; --z-overlay:40; --z-modal:50; --z-top:60;
+}

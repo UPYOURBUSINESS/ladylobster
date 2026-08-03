@@ -1,0 +1,276 @@
+/*
+ * Maand van Gemis — componenten
+ * Programmakaart, programmalijst, feitenblok, hero, CTA-blok, accordion,
+ * citaat, sticky CTA-balk, signatuurlijn, "wat kun je verwachten".
+ * Alle maten uit tokens.css.
+ */
+
+/* ---------- Hero ---------- */
+.mvg-hero {
+	position: relative;
+	padding-block: var(--section-py-hero);
+	padding-inline: var(--section-px);
+	background: var(--ink-900);
+	color: var(--white);
+	overflow: hidden;
+	min-height: 72svh;
+	display: flex;
+	align-items: center;
+}
+.mvg-hero__media { position: absolute; inset: 0; z-index: 0; }
+.mvg-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.mvg-hero__media::after {
+	content: "";
+	position: absolute; inset: 0;
+	background: linear-gradient(180deg, rgba(15,42,52,.35), rgba(15,42,52,.78));
+}
+.mvg-hero__inner { position: relative; z-index: 1; max-width: var(--container-wide); margin-inline: auto; width: 100%; }
+.mvg-hero__col { max-width: var(--measure-heading); }
+.mvg-hero .mvg-eyebrow { color: var(--accent-300); }
+.mvg-hero__title { font-family: var(--font-heading); font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: 600; margin-block: var(--space-4) var(--space-5); color: var(--white); }
+.mvg-hero__lead { font-size: var(--fs-lead); line-height: 1.55; max-width: var(--measure-lead); color: var(--primary-200); margin-block-end: var(--space-8); }
+.mvg-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+@media (max-width: 47.99em) {
+	.mvg-hero { min-height: auto; }
+	.mvg-hero__actions .mvg-btn--primary { width: 100%; }
+}
+@media (min-width: 48em) {
+	.mvg-hero__col { max-width: 32ch; text-align: center; margin-inline: auto; }
+	.mvg-hero__lead { margin-inline: auto; }
+	.mvg-hero__actions { justify-content: center; }
+}
+@media (min-width: 64em) {
+	.mvg-hero { max-height: 640px; }
+}
+
+/* Sub-pagina hero (compact, licht) */
+.mvg-subhero {
+	padding-block: clamp(2.5rem, 1.8rem + 3vw, 6rem);
+	padding-inline: var(--section-px);
+	background: var(--primary-100);
+}
+.mvg-subhero__inner { max-width: var(--container-default); margin-inline: auto; }
+.mvg-breadcrumb { font-size: var(--fs-meta); color: var(--muted); margin-block-end: var(--space-3); }
+.mvg-breadcrumb a { color: var(--muted); }
+.mvg-breadcrumb [aria-current] { color: var(--ink-900); }
+
+/* ---------- Programmakaart ---------- */
+.mvg-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	height: 100%;
+	transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+.mvg-card__stripe { height: 4px; width: 100%; background: var(--muted); }
+.mvg-card--concert  .mvg-card__stripe { background: var(--accent-700); }
+.mvg-card--viering  .mvg-card__stripe { background: var(--primary-600); }
+.mvg-card--kennis   .mvg-card__stripe { background: var(--ink-700); }
+.mvg-card--praktisch .mvg-card__stripe { background: var(--muted); }
+
+.mvg-card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--sand-300); }
+.mvg-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-base) var(--ease); }
+
+.mvg-card__body { display: flex; flex-direction: column; flex: 1; padding: 24px; gap: var(--space-2); }
+.mvg-card__datelabel { font-size: var(--fs-h6); text-transform: uppercase; letter-spacing: var(--ls-label); font-weight: 600; color: var(--accent-700); }
+.mvg-card__title { font-size: var(--fs-h4); font-family: var(--font-body); font-weight: 600; line-height: var(--lh-heading); }
+.mvg-card__title a { color: var(--ink-900); text-decoration: none; }
+.mvg-card__title a::after { content: ""; position: absolute; inset: 0; } /* stretched link */
+.mvg-card__summary {
+	color: var(--text-default);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin: 0;
+}
+.mvg-card__meta { font-size: var(--fs-meta); color: var(--text-muted); margin-block-start: auto; padding-block-start: var(--space-3); }
+.mvg-card__more { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--primary-600); padding-block-start: var(--space-3); }
+.mvg-card__more svg { transition: transform var(--dur-fast) var(--ease); }
+
+.mvg-card__status { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; font-size: var(--fs-meta); font-weight: 600; padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: var(--white); border: 1px solid var(--line); }
+.mvg-card__status--vol { color: var(--warning); border-color: var(--warning); }
+.mvg-card--vol { }
+.mvg-card--vol .mvg-card__media img { opacity: .6; }
+
+@media (min-width: 64em) { .mvg-card__body { padding: 32px; } }
+
+@media (hover: hover) {
+	.mvg-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+	.mvg-card:hover .mvg-card__title a { text-decoration: underline; text-underline-offset: 3px; }
+	.mvg-card:hover .mvg-card__media img { transform: scale(1.03); }
+	.mvg-card:hover .mvg-card__more svg { transform: translateX(4px); }
+}
+.mvg-card:focus-within { box-shadow: var(--shadow-card); }
+
+/* Datumchips (gegroepeerde stiltevieringen) */
+.mvg-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2); list-style: none; padding: 0; }
+.mvg-chips li { margin: 0; }
+.mvg-chip { display: inline-block; font-size: var(--fs-meta); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: var(--primary-100); color: var(--ink-700); }
+
+/* ---------- Programmalijst (chronologisch) ---------- */
+.mvg-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mvg-list__item { display: grid; grid-template-columns: 1fr; gap: var(--space-3); padding-block: var(--space-6); border-bottom: 1px solid var(--line); align-items: start; }
+.mvg-list__date { display: flex; flex-direction: column; }
+.mvg-list__day { font-family: var(--font-heading); font-size: 32px; line-height: 1; }
+.mvg-list__month { font-size: var(--fs-meta); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--muted); }
+.mvg-list__body h3 { font-size: var(--fs-h4); font-family: var(--font-body); }
+.mvg-list__body .mvg-card__meta { padding-block-start: var(--space-2); }
+.mvg-list__action { align-self: center; }
+@media (min-width: 48em) {
+	.mvg-list__item { grid-template-columns: 100px 1fr; }
+}
+@media (min-width: 64em) {
+	.mvg-list__item { grid-template-columns: 140px 1fr auto; column-gap: var(--space-8); }
+	.mvg-list__action { justify-self: end; }
+}
+
+/* ---------- Feitenblok (dl) ---------- */
+.mvg-facts { background: var(--primary-100); border-radius: var(--radius-md); padding: 24px; margin: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-3) var(--space-6); }
+.mvg-facts div { display: flex; flex-direction: column; gap: var(--space-1); }
+.mvg-facts dt { font-size: var(--fs-meta); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--muted); }
+.mvg-facts dd { margin: 0; font-size: var(--fs-h5); color: var(--ink-900); }
+@media (min-width: 48em) { .mvg-facts { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- CTA-blok ---------- */
+.mvg-cta {
+	background: var(--ink-900);
+	color: var(--white);
+	text-align: center;
+	padding-block: var(--section-py-spacious);
+	padding-inline: var(--section-px);
+}
+.mvg-cta__inner { max-width: 520px; margin-inline: auto; }
+.mvg-cta h2 { color: var(--white); }
+.mvg-cta p { color: var(--primary-200); margin-inline: auto; }
+.mvg-cta .mvg-btn { margin-block: var(--space-6) var(--space-3); }
+.mvg-cta__reassure { font-size: var(--fs-meta); color: var(--primary-200); }
+
+/* ---------- "Wat kun je verwachten" ---------- */
+.mvg-expect { display: grid; gap: var(--space-8); grid-template-columns: 1fr; text-align: center; }
+.mvg-expect__item svg { width: 32px; height: 32px; color: var(--primary-600); margin-inline: auto; margin-block-end: var(--space-3); }
+.mvg-expect__item h3 { font-size: var(--fs-h4); font-family: var(--font-body); margin-block-end: var(--space-2); }
+.mvg-expect__item p { margin-inline: auto; }
+@media (min-width: 48em) { .mvg-expect { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Uitgelicht onderdeel ---------- */
+.mvg-feature { display: grid; gap: var(--space-8); align-items: center; grid-template-columns: 1fr; }
+.mvg-feature__media img { border-radius: var(--radius-lg); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+@media (min-width: 64em) { .mvg-feature { grid-template-columns: 55% 45%; } }
+
+/* ---------- Citaat ---------- */
+.mvg-quote { position: relative; max-width: var(--container-text); margin-inline: auto; text-align: center; padding-block: var(--space-8); }
+.mvg-quote blockquote { margin: 0; }
+.mvg-quote p { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: var(--lh-ui); color: var(--ink-900); max-width: none; margin-inline: auto; }
+.mvg-quote footer { margin-block-start: var(--space-4); font-size: var(--fs-meta); color: var(--muted); font-style: normal; }
+.mvg-quote::before { content: "\201C"; position: absolute; top: -0.2em; left: 50%; transform: translateX(-50%); font-family: var(--font-heading); font-size: 6rem; line-height: 1; color: var(--sand-300); z-index: -1; }
+@media (max-width: 47.99em) {
+	.mvg-quote { text-align: left; border-left: 4px solid var(--accent-600); padding-left: var(--space-5); }
+	.mvg-quote::before { display: none; }
+	.mvg-quote p { margin-inline: 0; }
+}
+
+/* ---------- Accordion ---------- */
+.mvg-accordion { border-top: 1px solid var(--line); }
+.mvg-accordion details { border-bottom: 1px solid var(--line); }
+.mvg-accordion summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	min-height: 56px;
+	padding-block: var(--space-3);
+	font-size: var(--fs-h5);
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.mvg-accordion summary::-webkit-details-marker { display: none; }
+.mvg-accordion summary .mvg-chevron { flex: 0 0 auto; transition: transform var(--dur-base) var(--ease); }
+.mvg-accordion details[open] summary .mvg-chevron { transform: rotate(180deg); }
+.mvg-accordion__panel { padding-block-end: var(--space-5); }
+.mvg-accordion__panel > :last-child { margin-bottom: 0; }
+@supports (interpolate-size: allow-keywords) {
+	:root { interpolate-size: allow-keywords; }
+	.mvg-accordion details::details-content {
+		height: 0;
+		overflow: hidden;
+		transition: height var(--dur-base) var(--ease), content-visibility var(--dur-base) allow-discrete;
+	}
+	.mvg-accordion details[open]::details-content { height: auto; }
+}
+
+/* ---------- Sticky CTA-balk (mobiel) ---------- */
+.mvg-sticky-cta {
+	position: fixed;
+	left: 0; right: 0; bottom: 0;
+	z-index: var(--z-sticky);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	min-height: 64px;
+	padding: var(--space-2) var(--section-px);
+	padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+	background: var(--white);
+	border-top: 1px solid var(--line);
+	transform: translateY(100%);
+	transition: transform var(--dur-slow) var(--ease);
+}
+.mvg-sticky-cta.is-visible { transform: translateY(0); }
+.mvg-sticky-cta__info { font-size: var(--fs-meta); }
+.mvg-sticky-cta__info strong { display: block; color: var(--ink-900); }
+.mvg-sticky-cta .mvg-btn { min-height: 44px; height: 44px; }
+@media (min-width: 48em) { .mvg-sticky-cta { display: none; } }
+
+/* ---------- Sticky aanmeldkaart (desktop detailpagina) ---------- */
+.mvg-detail { display: grid; gap: var(--space-8); grid-template-columns: 1fr; }
+.mvg-detail__aside > .mvg-signup-card { position: static; }
+@media (min-width: 64em) {
+	.mvg-detail { grid-template-columns: 8fr 4fr; column-gap: var(--space-12); align-items: start; }
+	.mvg-detail__aside > .mvg-signup-card { position: sticky; top: 6rem; }
+}
+.mvg-signup-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; }
+.mvg-signup-card h2 { font-size: var(--fs-h4); font-family: var(--font-body); margin-block-end: var(--space-3); }
+.mvg-signup-card .mvg-btn { width: 100%; margin-block-start: var(--space-3); }
+.mvg-trust { font-size: var(--fs-meta); color: var(--muted); margin-block-start: var(--space-4); }
+.mvg-trust li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.mvg-trust svg { color: var(--success); flex: 0 0 auto; margin-top: 2px; }
+
+/* ---------- Leesvoortgangsbalk ---------- */
+.mvg-progress {
+	position: fixed;
+	top: 0; left: 0;
+	height: 3px;
+	width: 100%;
+	transform-origin: left;
+	transform: scaleX(0);
+	background: var(--accent-600);
+	z-index: var(--z-top);
+}
+@supports (animation-timeline: scroll()) {
+	.mvg-progress {
+		animation: mvg-progress linear both;
+		animation-timeline: scroll(root block);
+	}
+}
+@keyframes mvg-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Signatuur: fijne lijn met lichtpunt ---------- */
+.mvg-signature { position: relative; height: 1px; max-width: var(--container-default); margin-inline: auto; margin-block: clamp(2rem,1.5rem+1.5vw,3rem); }
+.mvg-signature__line { position: absolute; inset: 0; height: 1px; background: var(--sand-300); transform: scaleX(0); transform-origin: left; }
+.mvg-signature__dot { position: absolute; top: 50%; right: 0; width: 8px; height: 8px; margin-top: -4px; border-radius: var(--radius-full); background: var(--accent-300); opacity: 0; }
+
+/* ---------- Bedankpagina vinkje ---------- */
+.mvg-checkmark { width: 72px; height: 72px; margin-inline: auto; margin-block-end: var(--space-6); color: var(--success); }
+.mvg-checkmark circle, .mvg-checkmark path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Statische kaart/map ---------- */
+.mvg-map { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
+.mvg-map img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.mvg-map__caption { padding: var(--space-3) var(--space-4); font-size: var(--fs-small); }

@@ -1,0 +1,17 @@
+/*
+Theme Name: Maand van Gemis
+Theme URI: https://maandvangemis.nieuwebadkapel.nl/
+Author: Nieuwe Badkapel
+Description: Zelfstandig WordPress-blockthema (Full Site Editing) voor de campagnewebsite Maand van Gemis. Rustige, toegankelijke sfeer rond verlies, rouw en gemis. Alle tokens staan in theme.json; content komt uit de mvg-core-plugin zodat die een themawissel overleeft.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: maand-van-gemis
+Tags: full-site-editing, block-patterns, accessibility-ready, one-column, custom-colors
+*/
+
+/* Alle stijlregels staan in assets/css/*.css en worden via functions.php geladen.
+   Dit bestand bevat alleen de themaheader die WordPress vereist. */

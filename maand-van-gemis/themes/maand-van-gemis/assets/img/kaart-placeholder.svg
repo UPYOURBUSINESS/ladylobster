@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Kaart van de omgeving van de Nieuwe Badkapel">
+  <rect width="1200" height="675" fill="#DCE8EA"/>
+  <path d="M0 420 L300 380 L520 440 L820 360 L1200 430 L1200 675 L0 675 Z" fill="#B9D2D7" opacity="0.6"/>
+  <line x1="0" y1="300" x2="1200" y2="330" stroke="#4F8C99" stroke-width="6" opacity="0.5"/>
+  <line x1="640" y1="0" x2="600" y2="675" stroke="#4F8C99" stroke-width="6" opacity="0.5"/>
+  <circle cx="600" cy="320" r="16" fill="#A85417"/>
+  <circle cx="600" cy="320" r="30" fill="none" stroke="#A85417" stroke-width="3" opacity="0.5"/>
+  <text x="600" y="380" font-family="Inter, sans-serif" font-size="24" fill="#0F2A34" text-anchor="middle">Nieuwe Badkapel</text>
+</svg>

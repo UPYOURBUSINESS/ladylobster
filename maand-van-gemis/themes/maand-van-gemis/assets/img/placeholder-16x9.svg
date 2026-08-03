@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Beeld volgt">
+  <rect width="1200" height="675" fill="#E3D6C3"/>
+  <circle cx="600" cy="300" r="80" fill="none" stroke="#A85417" stroke-width="3" opacity="0.5"/>
+  <line x1="180" y1="470" x2="1020" y2="470" stroke="#D9D2C6" stroke-width="2"/>
+  <circle cx="1020" cy="470" r="5" fill="#E9A961"/>
+  <text x="600" y="600" font-family="Georgia, serif" font-size="28" fill="#4A5C63" text-anchor="middle">Beeld volgt</text>
+</svg>
